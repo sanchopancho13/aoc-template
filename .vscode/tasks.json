@@ -1,0 +1,26 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup Python venv",
+            "type": "shell",
+            "windows": {
+                "command": "if (!(Test-Path '.venv')) { python -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt }"
+            },
+            "linux": {
+                "command": "test -d .venv || (python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt)"
+            },
+            "osx": {
+                "command": "test -d .venv || (python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt)"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "showReuseMessage": false
+            },
+            "runOptions": {
+                "runOn": "folderOpen"
+            }
+        }
+    ]
+}

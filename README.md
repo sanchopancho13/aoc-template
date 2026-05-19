@@ -25,6 +25,17 @@ gh repo create aoc-2026-day-03 --template sanchopancho13/aoc-template --public -
 
 Requires **Python 3.10+**.
 
+#### VS Code / Cursor (recommended)
+
+1. Clone the new repo and open the folder in VS Code or Cursor.
+2. Install the recommended **Python** and **Python Debugger** extensions if prompted.
+3. On first open, allow **automatic tasks** when asked so the workspace can create `.venv` and install `requirements.txt`.
+4. If `.venv` is still missing, use the **Create Environment** action on `requirements.txt`, or run **Tasks: Run Task** → **Setup Python venv**.
+
+The workspace is preconfigured to use `.venv` as the interpreter and to activate it in integrated terminals.
+
+#### Manual setup
+
 ```bat
 cd aoc-2026-day-03
 
@@ -44,8 +55,6 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-VS Code/Cursor users: `.vscode/settings.json` points the interpreter at `.venv`; reload the window after creating the venv.
 
 ## Project layout
 
