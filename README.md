@@ -4,48 +4,30 @@ Starter layout for solving [Advent of Code](https://adventofcode.com/) puzzles i
 
 Solution and test files ship as stubs (`solution1`, `solution2`, and placeholder tests). Implement them for each puzzle you tackle.
 
-## One-time: publish this repo as a GitHub template
+## Create a new day repo from the template
 
-1. Push this repository to GitHub (see [Initial push](#initial-push) if it is not on GitHub yet).
-2. On GitHub: **Settings** → **General** → check **Template repository** → **Save**.
-
-Or with the [GitHub CLI](https://cli.github.com/):
-
-```powershell
-gh repo edit YOUR_USER/aoc-template --template
-```
-
-After that, the green **Use this template** button appears on the repo page.
-
-## Create a new solution repo from the template
+Use one repo per puzzle day (for example `aoc-2026-day-03`).
 
 ### GitHub website
 
 1. Open the template repo on GitHub.
 2. Click **Use this template** → **Create a new repository**.
-3. Choose a name (for example `aoc-2026` or `aoc-2026-day-03`), visibility, and create the repo.
-4. Clone your new repo locally.
+3. Name the repo (for example `aoc-2026-day-03`), choose visibility, and create it.
+4. Clone the new repo locally.
 
 ### GitHub CLI
 
-```powershell
-gh repo create aoc-2026 --template YOUR_USER/aoc-template --private --clone
+```bat
+gh repo create aoc-2026-day-03 --template sanchopancho13/aoc-template --public --clone
 ```
 
-Use `--public` instead of `--private` if you prefer a public repo.
+### First-time setup
 
-### Clone only (if the repo already exists)
+Requires **Python 3.10+**.
 
-```powershell
-git clone https://github.com/YOUR_USER/aoc-2026.git
-cd aoc-2026
-```
+```bat
+cd aoc-2026-day-03
 
-## First-time setup (new repo)
-
-Requires **Python 3.10+** (adjust if you use an older version).
-
-```powershell
 # Create and activate a virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -57,6 +39,7 @@ pip install -r requirements.txt
 On macOS or Linux:
 
 ```bash
+cd aoc-2026-day-03
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -85,7 +68,7 @@ VS Code/Cursor users: `.vscode/settings.json` points the interpreter at `.venv`;
 
 Put your downloaded puzzle input in `input.txt` (gitignored). Use `test.txt` (or another file) for examples while developing.
 
-`main1.py` and `main2.py` read the **first non-empty line** of the input file and pass it to `solution1` / `solution2`. Change that parsing when a puzzle needs the full file, multiple lines, or a grid.
+`main1.py` and `main2.py` convert an input file into the format to be passed to `solution1` / `solution2`.
 
 ## Common commands
 
@@ -107,32 +90,14 @@ Activate the venv first (`.\.venv\Scripts\Activate.ps1`).
 Usage: main1.py <input-file> [--debug]
 ```
 
-## Typical workflow for a new day
+## Typical workflow for a new day (TDD)
 
-1. Implement `solution1` in `solutions/part1.py` and `solution2` in `solutions/part2.py`.
-2. Replace the placeholder tests in `tests/test_part1.py` and `tests/test_part2.py` with examples from the puzzle statement.
-3. Run `pytest` until tests pass.
-4. Download your input from Advent of Code into `input.txt`.
-5. Run `python main1.py input.txt` and `python main2.py input.txt` for answers.
+Work one part at a time: part 1 through green tests, then part 2.
 
-Adjust `main1.py` / `main2.py` when the input format does not match a single line (for example grids or multiple sections).
-
-## Initial push
-
-If this copy is not a git repo yet:
-
-```powershell
-git init
-git add .
-git commit -m "Initial AoC Python template"
-git branch -M main
-git remote add origin https://github.com/YOUR_USER/aoc-template.git
-git push -u origin main
-```
-
-Then enable **Template repository** in GitHub settings (see above).
-
-## Notes
-
-- Puzzle inputs are personal; `input.txt` is listed in `.gitignore` so it is not committed by default.
-- Do not commit your Advent of Code session cookie or published answers if you extend this template with automation.
+1. **Name and type the API** — Rename `solution1` and `solution2` to descriptive names (for example `count_safe_reports`). Set parameter and return types to match the puzzle (for example `def count_safe_reports(lines: list[str]) -> int`). Update imports in `main1.py`, `main2.py`, and the test modules. Adjust `main*.py` input parsing so it builds whatever shape your functions expect (a single `str`, `list[str]`, a parsed grid, and so on).
+2. **Red** — Replace the placeholder tests in `tests/test_part1.py` with examples from the puzzle statement. Call your renamed function with the typed inputs; assert the expected outputs. Run `pytest`; tests should fail against the stub implementation.
+3. **Green** — Implement the function in `solutions/part1.py` until `pytest` passes.
+4. **Refactor** — Clean up the solution or tests if needed; keep `pytest` green.
+5. Repeat steps 2–4 for part 2 in `tests/test_part2.py` and `solutions/part2.py`.
+6. Add puzzle examples to `test.txt` (or another sample file) and run `python main1.py test.txt` / `python main2.py test.txt` to exercise the full read → solve path.
+7. Download your input from Advent of Code into `input.txt`, then run `python main1.py input.txt` and `python main2.py input.txt` for answers.
