@@ -1,4 +1,5 @@
 import logging
+from solutions.common import *
 
 LOG = logging.getLogger(__name__)
 
